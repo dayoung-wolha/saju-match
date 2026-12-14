@@ -110,19 +110,7 @@
     }).join('');
   }
 
-  // 유료 리포트 버튼 — 준비 중 안내 (깨진 링크 없이)
-  var note = $('product-note');  var messages = {
-    '990': '990원 「내 운명의 상대 오는 달」 리포트는 지금 마무리 작업 중입니다. 스토어(리틀리·크티)에 올라가면 이 페이지에서 바로 결제할 수 있고, 1기 신청서에 적어 주신 이메일로 오픈 소식을 먼저 보내 드립니다.',
-    '2900': '2,900원 「2027 내 연애운 총정리」 리포트는 지금 마무리 작업 중입니다. 스토어에 올라가면 이 페이지에서 바로 결제할 수 있고, 1기 신청서 이메일로 오픈 소식을 먼저 보내 드립니다.',
-    '4900': '4,900원 「찰떡 사주 총정리 + 1:1 정밀 궁합」은 1:1 상담이 포함되어 예약제로 운영됩니다. 지금은 1기 신청서로 먼저 인연을 신청해 두시면, 오픈할 때 순서대로 안내드립니다.'
-  };
-  Array.prototype.forEach.call(document.querySelectorAll('.p-buy'), function (btn) {
-    btn.addEventListener('click', function () {
-      note.hidden = false;
-      note.textContent = messages[btn.getAttribute('data-product')] || '';
-      note.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  });
+  // 유료 리포트 버튼 — 마플샵 상품 페이지로 바로 연결 (index.html의 <a class="p-buy">)
 
   // 링크로 결과 공유·재방문: ?y=1999&m=1&d=8&h=2&g=여성
   (function fromQuery() {
