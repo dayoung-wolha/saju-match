@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사주매치 Saju Match — 사주로 찾는 찰떡 인연</title>
+<meta name="description" content="만세력으로 내 일간·오행 연애 성향을 풀고, 나와 결이 맞는 상대 사주 TOP 3를 찾아 드립니다. 1기 신청 무료.">
+<meta property="og:title" content="사주매치 Saju Match — 사주로 찾는 찰떡 인연">
+<meta property="og:description" content="내 사주에 맞는 인연은 따로 있어요. 만세력 기반 무료 연애 사주 테스트 + 1기 무료 매칭 신청.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFBF5">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%92%98%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <span class="brand-mark">💘</span>
+    <span class="brand-text"><b>Saju Match</b><i>사주매치</i></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#test">무료 테스트</a>
+    <a href="#how">이용방법</a>
+    <a href="#reports">리포트</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-blob b1"></div>
+    <div class="hero-blob b2"></div>
+    <p class="eyebrow">만세력 기반 사주 궁합 매칭</p>
+    <h1>내 사주에 맞는<br>인연은 <span>따로</span> 있어요</h1>
+    <p class="lede">
+      태어난 날의 간지(干支)로 내 일간과 오행을 풀고,
+      나와 결이 맞는 상대의 사주를 찾아 드립니다.<br>
+      1기는 <b>신청 무료</b>, 서로 OK 할 때만 연결됩니다.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#test">무료로 내 연애 사주 보기</a>
+      <a class="btn btn-ghost" href="#how">어떻게 진행되나요?</a>
+    </div>
+    <ul class="trust">
+      <li>실제 만세력(절기) 계산</li>
+      <li>타로상담전문가 1급</li>
+      <li>심리상담사 1급</li>
+      <li>1기 정원 남 10 · 여 10</li>
+    </ul>
+  </section>
+
+  <!-- 무료 테스트 -->
+  <section id="test" class="card test-card">
+    <h2 class="card-title">무료 사주 연애 성향 테스트</h2>
+    <p class="card-sub">생년월일과 태어난 시간만 넣으면 바로 나옵니다. 저장하지 않고 계산만 합니다.</p>
+
+    <form id="test-form" novalidate>
+      <div class="field">
+        <label for="birth">생년월일 <span class="req">필수</span></label>
+        <input id="birth" name="birth" type="date" min="1930-01-01" max="2010-12-31" required>
+        <p class="hint">양력 기준입니다. 음력이면 신청 후 알려 주세요.</p>
+      </div>
+
+      <div class="field">
+        <label for="hour">태어난 시간</label>
+        <select id="hour" name="hour">
+          <option value="">모름 (시간 없이 계산)</option>
+          <option value="0">자시 · 23:00~00:59</option>
+          <option value="1">축시 · 01:00~02:59</option>
+          <option value="2">인시 · 03:00~04:59</option>
+          <option value="3">묘시 · 05:00~06:59</option>
+          <option value="4">진시 · 07:00~08:59</option>
+          <option value="5">사시 · 09:00~10:59</option>
+          <option value="6">오시 · 11:00~12:59</option>
+          <option value="7">미시 · 13:00~14:59</option>
+          <option value="8">신시 · 15:00~16:59</option>
+          <option value="9">유시 · 17:00~18:59</option>
+          <option value="10">술시 · 19:00~20:59</option>
+          <option value="11">해시 · 21:00~22:59</option>
+        </select>
+        <p class="hint">시간을 알면 시주까지 넣어 더 정확하게 봅니다.</p>
+      </div>
+
+      <div class="field">
+        <label>성별 <span class="req">필수</span></label>
+        <div class="segmented" role="radiogroup" aria-label="성별">
+          <label><input type="radio" name="gender" value="여성"><span>여성</span></label>
+          <label><input type="radio" name="gender" value="남성"><span>남성</span></label>
+        </div>
+        <p class="hint">기수 정원(남 10 · 여 10)을 맞추는 데 씁니다.</p>
+      </div>
+
+      <p class="form-error" id="test-error" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit">내 연애 사주 확인하기</button>
+      <p class="fine">만 19세 이상 이용 가능합니다. 결과는 참고용 해석입니다.</p>
+    </form>
+  </section>
+
+  <!-- 결과 -->
+  <section id="result" hidden>
+    <div class="card result-head">
+      <p class="eyebrow" id="res-date"></p>
+      <h2 id="res-title">—</h2>
+      <p class="res-sub" id="res-sub"></p>
+      <div class="pillars" id="res-pillars"></div>
+      <div class="elements" id="res-elements"></div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card mini">
+        <h3>내 일간, 연애에서는</h3>
+        <p id="res-daymaster"></p>
+      </article>
+      <article class="card mini">
+        <h3>오행으로 보는 연애 스타일</h3>
+        <p id="res-style"></p>
+      </article>
+      <article class="card mini">
+        <h3>배우자 자리(일지)</h3>
+        <p id="res-spouse"></p>
+      </article>
+      <article class="card mini">
+        <h3>기운의 균형</h3>
+        <p id="res-strength"></p>
+      </article>
+    </div>
+
+    <h2 class="sec-title" id="match-title">나와 찰떡인 상대 사주 TOP 3</h2>
+    <p class="sec-sub">일간의 합(合)과 오행의 생(生) 관계로 골랐습니다. 1기 매칭도 같은 기준으로 후보를 추립니다.</p>
+    <div class="cand-list" id="res-candidates"></div>
+
+    <h2 class="sec-title">연애할 때 주의할 점</h2>
+    <ol class="caution-list" id="res-cautions"></ol>
+
+    <div class="card cta-card">
+      <h3>💘 1기 무료 매칭 신청하기</h3>
+      <p>같은 기준으로 신청자 중에서 서로 잘 맞는 <b>TOP 3 후보</b>를 골라 메일로 보내 드립니다. 신청은 무료이고, 쌍방 OK로 연락처가 연결될 때만 1인당 5,000원입니다.</p>
+      <ul class="schedule">
+        <li><b>월~일</b><span>기수 모집 마감 (선착순 20명 내외)</span></li>
+        <li><b>월 12:00</b><span>내 TOP 3 후보 + 각 2줄 궁합 설명 메일</span></li>
+        <li><b>화 12:00</b><span>24시간 안에 선택 마감 (미응답은 자동 패스)</span></li>
+        <li><b>수 18:00</b><span>쌍방 OK 커플에게 서로의 연락처 전달</span></li>
+      </ul>
+      <a class="btn btn-primary btn-block" id="cta-apply" href="#" target="_blank" rel="noopener">1기 매칭 신청서 작성하기</a>
+      <p class="fine">이미 안내를 받으셨다면 <a id="cta-select" href="#" target="_blank" rel="noopener">TOP 3 선택 폼</a>으로 바로 가실 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- 이용 방법 -->
+  <section id="how" class="section">
+    <h2 class="sec-title">이용 방법</h2>
+    <p class="sec-sub">일주일에 한 기수. 신청부터 연락처 전달까지 3일에 끝납니다.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>신청서 작성 (0원)</h3>
+        <p>사주를 볼 정보와 안내받을 이메일, 연결에 쓸 연락처를 적어 주세요. 인스타 ID·카톡 오픈채팅·휴대폰 번호 중 편한 것 하나면 됩니다.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>월요일 12시, TOP 3 도착</h3>
+        <p>신청자들의 사주를 오행·합충으로 맞춰 보고 잘 맞는 후보 3명을 각 2줄 설명과 함께 메일로 보내 드립니다.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>화요일 12시까지 선택</h3>
+        <p>마음에 드는 후보를 복수 선택해 주세요. 24시간 안에 답이 없으면 자동으로 이번 기수는 패스 처리됩니다.</p>
+      </div>
+      <div class="step">
+        <span class="num">4</span>
+        <h3>서로 OK면 수요일 18시 연결</h3>
+        <p>쌍방 OK가 된 커플에게만 서로의 연락처를 보내 드립니다. 그때 1인당 5,000원(1기 후기 특가)을 결제합니다.</p>
+      </div>
+    </div>
+    <div class="note">
+      <b>후기는 아직 없습니다.</b> 1기를 이제 시작하기 때문에 실제 매칭 후기를 지어내지 않습니다.
+      대신 아래 <a href="#examples">오행 궁합 예시 3종</a>으로 판단 기준을 투명하게 보여 드립니다.
+    </div>
+  </section>
+
+  <!-- 궁합 예시 -->
+  <section id="examples" class="section">
+    <h2 class="sec-title">오행 궁합 예시 3종</h2>
+    <p class="sec-sub">실제 후기가 아니라, 사주에서 “찰떡”으로 보는 조합의 설명 예시입니다.</p>
+    <div class="examples">
+      <article class="card example">
+        <p class="ex-tag">水生木 · 나를 키워 주는 관계</p>
+        <h3>수(水) 일간 × 목(木) 일간</h3>
+        <p>물이 나무를 키우듯, 수 일간이 목 일간의 성장을 받쳐 주는 조합. 목 일간이 앞으로 나아갈 때 수 일간이 뒤에서 물을 대 주는 방식이라, 말보다 행동으로 챙기는 안정형 커플이 됩니다.</p>
+        <p class="ex-warn">다만 수 일간이 조용히 참는 쪽이라, 서운함을 말로 꺼내는 연습이 필요합니다.</p>
+      </article>
+      <article class="card example">
+        <p class="ex-tag">木生火 · 서로를 밝히는 관계</p>
+        <h3>목(木) 일간 × 화(火) 일간</h3>
+        <p>나무가 불을 피우듯, 목 일간의 꾸준함이 화 일간의 표현력을 끌어올립니다. 화 일간이 분위기를 밝히고 목 일간이 생활을 잡아 주어, 설렘이 오래 가는 조합입니다.</p>
+        <p class="ex-warn">화 일간의 기복이 클 때 목 일간이 지칠 수 있어, 감정의 온도를 서로 맞춰야 합니다.</p>
+      </article>
+      <article class="card example">
+        <p class="ex-tag">火生土 · 생활의 온도를 맞추는 관계</p>
+        <h3>화(火) 일간 × 토(土) 일간</h3>
+        <p>불이 흙을 데우듯, 화 일간의 온기가 토 일간의 안정을 따뜻하게 만듭니다. 토 일간이 자리를 잡아 주고 화 일간이 그 안에서 빛나, 결혼·동거처럼 생활로 이어지는 조합으로 봅니다.</p>
+        <p class="ex-warn">토 일간이 무뚝뚝해지면 화 일간이 서운해하니, 표현을 아끼지 않는 게 관건입니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 유료 리포트 -->
+  <section id="reports" class="section">
+    <div class="reports-head">
+      <h2 class="sec-title">✨ 더 깊이 보는 내 인연 리포트 <span class="price-range">990원~4,900원</span></h2>
+      <p class="sec-sub">매칭을 기다리지 않고 내 사주만 깊게 보고 싶을 때. PDF로 바로 받아 보실 수 있습니다.</p>
+    </div>
+    <div class="products">
+      <article class="card product">
+        <p class="p-price">990원</p>
+        <h3>내 운명의 상대 오는 달</h3>
+        <p class="p-desc">올해·내년 중 인연이 움직이는 달과, 그때 나타나는 상대의 외모·분위기·첫인상.</p>
+        <ul class="p-list">
+          <li>인연이 오는 달 3곳 (이유 포함)</li>
+          <li>상대의 외모·분위기·직업 결</li>
+          <li>만남이 시작되는 장면</li>
+        </ul>
+        <button class="btn btn-soft btn-block p-buy" data-product="990">곧 오픈 · 미리 알림 받기</button>
+      </article>
+      <article class="card product featured">
+        <span class="badge">가장 많이 볼 것 같은</span>
+        <p class="p-price">2,900원</p>
+        <h3>2027 내 연애운 총정리</h3>
+        <p class="p-desc">2027년 연애운의 흐름과 만남 시기, 그리고 피하면 좋은 사주 유형까지.</p>
+        <ul class="p-list">
+          <li>2027 월별 연애운 (상반기·하반기)</li>
+          <li>만남이 들어오는 시기 3구간</li>
+          <li>피해야 할 상대 사주 (이유 포함)</li>
+        </ul>
+        <button class="btn btn-primary btn-block p-buy" data-product="2900">곧 오픈 · 미리 알림 받기</button>
+      </article>
+      <article class="card product">
+        <p class="p-price">4,900원</p>
+        <h3>찰떡 사주 총정리 + 1:1 정밀 궁합</h3>
+        <p class="p-desc">내 사주를 총정리하고, 궁금한 상대와의 궁합을 사주+타로로 정밀하게 봅니다.</p>
+        <ul class="p-list">
+          <li>내 사주 총정리 (일간·오행·배우자궁)</li>
+          <li>1:1 정밀 궁합 (오행·합충 분석)</li>
+          <li>타로로 보는 두 사람의 흐름</li>
+        </ul>
+        <button class="btn btn-soft btn-block p-buy" data-product="4900">곧 오픈 · 미리 알림 받기</button>
+      </article>
+    </div>
+    <div class="note" id="product-note" hidden></div>
+  </section>
+
+  <!-- 요금·환불 -->
+  <section id="pricing" class="section">
+    <h2 class="sec-title">요금과 환불 규정</h2>
+    <div class="card rules">
+      <dl>
+        <div><dt>1기 매칭 신청</dt><dd><b>0원</b> (정가 15,000원 → 1기 후기 특가)</dd></div>
+        <div><dt>매칭 성사 시</dt><dd>쌍방 OK로 연락처가 연결될 때만 <b>1인당 5,000원</b></dd></div>
+        <div><dt>결제 시점</dt><dd>연결 전에는 결제하지 않습니다. 수요일 18시 안내 메일의 링크로 결제합니다.</dd></div>
+        <div><dt>환불</dt><dd>연결 완료 후에는 환불되지 않습니다. 연결 전에는 결제 자체가 없습니다.</dd></div>
+        <div><dt>패스</dt><dd>화요일 12시까지 응답이 없거나 마음에 드는 후보가 없으면 자동 패스. 다음 기수에 다시 신청할 수 있습니다.</dd></div>
+        <div><dt>유료 리포트</dt><dd>990원 / 2,900원 / 4,900원. PDF 상품이라 <b>다운로드 후 환불 불가</b>이며, 오류가 있으면 다시 보내 드립니다.</dd></div>
+        <div><dt>팔로워 이벤트</dt><dd>기수마다 1명 추첨 — 무료 매칭권 / 4,900원 리포트 / 관심 상대 타로 흐름 중 택 1</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 운영자 -->
+  <section id="about" class="section">
+    <h2 class="sec-title">운영자 소개</h2>
+    <div class="card about">
+      <div class="about-mark">월하</div>
+      <div>
+        <h3>사주매치 매니저 월하</h3>
+        <p>
+          타로상담전문가 1급(2021-002183) · 심리상담사 1급(2016-005140) 보유.
+          사주(오행·합충)로 1차 궁합을 맞추고, 타로로 두 사람의 흐름을 한 번 더 확인합니다.
+          전화보다 글로 편하게 이야기하는 상담을 좋아합니다.
+        </p>
+        <p class="about-note">
+          매칭은 사람의 마음이 걸린 일이라, 후보를 고를 때도 사주만 보지 않고 신청서에 적어 주신 성향과 생활 조건을 함께 봅니다.
+          결과는 단정하지 않고, 판단에 필요한 이유를 함께 적어 드립니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 문의 -->
+  <section id="contact" class="section">
+    <h2 class="sec-title">문의</h2>
+    <div class="card contact">
+      <p><b>인스타그램 DM</b> · @saju.match_ (계정 준비 중)</p>
+      <p>계정 오픈 전에는 신청서의 <b>‘원하는 상대 스타일’</b> 칸이나, 1기 안내 메일에 <b>회신</b>으로 남겨 주세요. 모두 확인합니다.</p>
+      <p class="fine">양력·음력, 출생시간, 신청 정보 수정도 같은 방법으로 알려 주시면 반영합니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p><b>Saju Match · 사주매치</b> — 운영: 월하</p>
+  <p>본 서비스는 오락과 참고를 위한 사주 해석이며, 만남과 결과를 보장하지 않습니다. 만 19세 이상 이용 가능합니다.</p>
+  <p>개인정보는 매칭과 안내 목적으로만 사용하고, 기수 종료나 파기 요청 시 즉시 파기합니다.</p>
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
