@@ -76,7 +76,8 @@ main{max-width:820px;margin:0 auto;padding:0 20px 40px}
 .hero-blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.4;z-index:0;pointer-events:none}
 .hero-blob.b1{width:150px;height:150px;right:-40px;top:-10px;background:radial-gradient(circle at 30% 30%,#FFD9D0,#FFE8E2 70%)}
 .hero-blob.b2{width:120px;height:120px;left:-60px;top:190px;background:radial-gradient(circle at 40% 40%,#FFEEDD,#FFF6EC 70%)}
-.hero > *{position:relative;z-index:1}
+.hero > .eyebrow,.hero > h1,.hero > .lede,.hero > .hero-cta,.hero > .trust{position:relative;z-index:1}
+.hero-blob{position:absolute;z-index:0}
 .hero h1{font-size:clamp(30px,7.6vw,42px);font-weight:900;letter-spacing:-0.035em}
 .hero h1 span{color:var(--coral);position:relative}
 .hero h1 span::after{
