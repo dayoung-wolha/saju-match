@@ -63,7 +63,7 @@
     $('res-title').textContent = r.dayMaster.stem + '(' + r.dayMaster.hanja + ') ' + r.dayMaster.element +
       ' 일간 · ' + r.dayMaster.title;
     $('res-sub').textContent = r.dayMaster.alias + '에 비유되는 사주입니다. ' +
-      n.gz.filter(Boolean).join(' ') + ' — 이 네 글자로 연애의 결을 읽었습니다.';
+      n.gz.filter(Boolean).join(' ') + ' — 이 사주로 연애의 결을 읽었습니다.';
 
     // 사주 원국
     var labels = ['년주', '월주', '일주', '시주'];
