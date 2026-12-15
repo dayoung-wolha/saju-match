@@ -88,7 +88,7 @@ main{max-width:820px;margin:0 auto;padding:0 20px 40px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px}
 /* ---------- hero quick links ---------- */
 .hero-quick{
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 0;max-width:520px;
 }
 .hq{
   display:flex;align-items:center;gap:9px;
